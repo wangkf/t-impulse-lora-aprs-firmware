@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>T-IMPULSE LORA APRS 配置工具</title>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+        />
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.min.css"
+        />
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@900&family=Space+Mono:wght@400;700&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            body {
+                background-color: #ffffff;
+                color: #000000;
+                padding-top: 70px;
+            }
+            .navbar {
+                background-color: #f8f9fa !important;
+                color: #000000 !important;
+                border-bottom: 1px solid #dee2e6;
+            }
+            .navbar-brand {
+                color: #000000 !important;
+            }
+            .nav-link {
+                color: #000000 !important;
+            }
+            .card {
+                background-color: #ffffff !important;
+                color: #000000 !important;
+                border: 1px solid #dee2e6;
+                margin-top: 20px;
+            }
+            .card-header {
+                background-color: #f8f9fa !important;
+                color: #000000 !important;
+                border-bottom: 1px solid #dee2e6;
+            }
+            .card-body {
+                background-color: #ffffff !important;
+                color: #000000 !important;
+            }
+            .card-footer {
+                background-color: #f8f9fa !important;
+                color: #000000 !important;
+                border-top: 1px solid #dee2e6;
+            }
+            .btn-secondary {
+                background-color: #6c757d;
+                border-color: #6c757d;
+            }
+            .btn-secondary:hover {
+                background-color: #5a6268;
+                border-color: #545b62;
+            }
+            .form-text {
+                color: #6c757d !important;
+            }
+            .form-control,
+            .form-select {
+                background-color: #ffffff;
+                color: #000000;
+                border: 1px solid #ced4da;
+            }
+            .form-control:disabled,
+            .form-select:disabled {
+                background-color: #e9ecef;
+                color: #6c757d;
+            }
+            .language-switch {
+                margin-left: auto;
+            }
+            .language-switch a {
+                color: #000000;
+                margin-left: 10px;
+                text-decoration: none;
+            }
+            .language-switch a:hover {
+                text-decoration: underline;
+            }
+        </style>
+    </head>
+    <body>
+        <div
+            class="navbar navbar-expand-lg fixed-top"
+        >
+            <div class="container">
+                <a href="../" class="navbar-brand"
+                    >T-impulse LoRa APRS 配置工具</a
+                >
+                <button
+                    class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarResponsive"
+                    aria-controls="navbarResponsive"
+                    aria-expanded="false"
+                    aria-label="切换导航"
+                >
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarResponsive">
+                    <ul class="navbar-nav">
+                        <li class="nav-item">
+                            <a
+                                class="nav-link disabled"
+                                href="#"
+                                data-id="status"
+                                style="color: red"
+                                ><i class="fa-solid fa-times"></i> 设备未连接</a
+                            >
+                        </li>
+                    </ul>
+                    <div class="language-switch">
+                        <span>语言：</span>
+                        <a href="index.html">English</a>
+                        <a href="index_cn.html">中文</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="row">
+                <input
+                    type="file"
+                    accept="text/json,.json"
+                    style="display: none"
+                />
+                <div class="col-lg-12">
+                    <div class="card mb-3">
+                        <div class="card-header text-center" id="connect">
+                            <h4>
+                                请先将手环连接到USB端口，然后点击连接按钮。<br />请选择名称包含
+                                <i>NUCLEO</i> 的端口。
+                            </h4>
+                            <button
+                                class="btn btn-secondary"
+                                data-button="connect"
+                            >
+                                连接到 T-Impulse
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="text-center d-none" id="clear">
+                                设备是全新的，尚未配置
+                            </h5>
+                            <h5
+                                class="text-center d-none"
+                                id="saved"
+                                style="color: green"
+                            >
+                                数据已成功发送到您的手环。设备将立即重启。<br />您可以安全地拔下设备。
+                            </h5>
+                            <form>
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="mb-3">
+                                            <label class="form-label" for="aprs-callsign">
+                                                您的呼号和SSID
+                                            </label>
+                                            <input
+                                                type="text"
+                                                class="form-control"
+                                                name="aprs-callsign"
+                                                id="aprs-callsign"
+                                                placeholder="BG1ABC-7"
+                                                minlength="5"
+                                                maxlength="11"
+                                                required
+                                                disabled
+                                            />
+                                            <div class="form-text">
+                                                我们建议手环使用
+                                                <strong>-7</strong> SSID。
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="mb-3">
+                                            <label class="form-label" for="aprs-path">
+                                                路径
+                                            </label>
+                                            <input
+                                                type="text"
+                                                class="form-control"
+                                                name="aprs-path"
+                                                id="aprs-path"
+                                                placeholder="WIDE1-1,WIDE2-1"
+                                                minlength="0"
+                                                maxlength="18"
+                                                required
+                                                disabled
+                                            />
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-12">
+                                        <div class="mb-3">
+                                            <label class="form-label" for="aprs-comment">
+                                                备注
+                                            </label>
+                                            <input
+                                                type="text"
+                                                class="form-control"
+                                                name="aprs-comment"
+                                                id="aprs-comment"
+                                                maxlength="24"
+                                                placeholder="LoRa APRS 手环"
+                                                disabled
+                                            />
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4">
+                                        <label class="form-label" for="icon">
+                                            选择预定义图标
+                                        </label>
+                                        <select
+                                            class="form-select"
+                                            id="icon"
+                                            disabled
+                                        >
+                                            <option selected></option>
+                                            <option value="/[">
+                                                人员 / 人类 (推荐)
+                                            </option>
+                                            <option value="/>">
+                                                移动 / 汽车
+                                            </option>
+                                        </select>
+                                    </div>
+                                    <div class="col-lg-4">
+                                        <div class="mb-3">
+                                            <label class="form-label" for="aprs-overlay">
+                                                覆盖层
+                                            </label>
+                                            <input
+                                                required
+                                                disabled
+                                                minlength="1"
+                                                maxlength="1"
+                                                type="text"
+                                                class="form-control"
+                                                name="aprs-overlay"
+                                                id="aprs-overlay"
+                                                required
+                                                disabled
+                                            />
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4">
+                                        <div class="mb-3">
+                                            <label class="form-label" for="aprs-symbol">
+                                                符号
+                                            </label>
+                                            <input
+                                                minlength="1"
+                                                maxlength="1"
+                                                type="text"
+                                                class="form-control"
+                                                name="aprs-symbol"
+                                                id="aprs-symbol"
+                                                required
+                                                disabled
+                                            />
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-12">
+                                        <div class="mb-3">
+                                            <label class="form-label" for="aprs-interval">
+                                                数据包间隔
+                                            </label>
+                                            <input
+                                                type="number"
+                                                class="form-control"
+                                                name="aprs-interval"
+                                                id="aprs-interval"
+                                                placeholder="90"
+                                                min="60"
+                                                max="900"
+                                                step="1"
+                                                required
+                                                disabled
+                                            />
+                                            <div
+                                                class="form-text"
+                                            >
+                                                60 到 900 秒之间
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-12">
+                                        <div class="mb-3">
+                                            <div
+                                                class="form-check form-switch"
+                                            >
+                                                <input
+                                                    class="form-check-input"
+                                                    type="checkbox"
+                                                    value="1"
+                                                    name="aprs-vibration"
+                                                    id="aprs-vibration"
+                                                    disabled
+                                                />
+                                                <label
+                                                    class="form-check-label"
+                                                    for="aprs-vibration"
+                                                >
+                                                    发送数据包时振动
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-12">
+                                        <div class="mb-3">
+                                            <div
+                                                class="form-check form-switch"
+                                            >
+                                                <input
+                                                    class="form-check-input"
+                                                    type="checkbox"
+                                                    value="1"
+                                                    name="aprs-battery-info"
+                                                    id="aprs-battery-info"
+                                                    disabled
+                                                />
+                                                <label
+                                                    class="form-check-label"
+                                                    for="aprs-battery-info"
+                                                >
+                                                    在备注后附加电池电压信息
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- 时区设置 -->
+                                    <div class="col-lg-6">
+                                        <div class="mb-3">
+                                            <label class="form-label" for="time-zone">
+                                                UTC 时区偏移（小时）
+                                            </label>
+                                            <input
+                                                type="number"
+                                                class="form-control"
+                                                name="time-zone"
+                                                id="time-zone"
+                                                placeholder="0"
+                                                min="-12"
+                                                max="14"
+                                                step="1"
+                                                required
+                                                disabled
+                                            />
+                                            <div class="form-text">
+                                                有效值范围：-12 到 14（默认：0）
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- LoRa 参数设置 -->
+                                    <div class="col-lg-12 mb-3">
+                                        <hr/>
+                                        <h6>LoRa 参数设置</h6>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="mb-3">
+                                            <label class="form-label" for="lora-frequency">
+                                                频率（Hz）
+                                            </label>
+                                            <input
+                                                type="number"
+                                                class="form-control"
+                                                name="lora-frequency"
+                                                id="lora-frequency"
+                                                placeholder="433775000"
+                                                min="433000000"
+                                                max="435000000"
+                                                step="100"
+                                                required
+                                                disabled
+                                            />
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="mb-3">
+                                            <label class="form-label" for="lora-spreading-factor">
+                                                扩频因子
+                                            </label>
+                                            <select
+                                                class="form-select"
+                                                id="lora-spreading-factor"
+                                                disabled
+                                            >
+                                                <option value="6">6</option>
+                                                <option value="7">7</option>
+                                                <option value="8">8</option>
+                                                <option value="9">9</option>
+                                                <option value="10">10</option>
+                                                <option value="11">11</option>
+                                                <option value="12" selected>12</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="mb-3">
+                                            <label class="form-label" for="lora-bandwidth">
+                                                带宽（Hz）
+                                            </label>
+                                            <select
+                                                class="form-select"
+                                                id="lora-bandwidth"
+                                                disabled
+                                            >
+                                                <option value="7800">7.8 kHz</option>
+                                                <option value="10400">10.4 kHz</option>
+                                                <option value="15600">15.6 kHz</option>
+                                                <option value="20800">20.8 kHz</option>
+                                                <option value="31250">31.25 kHz</option>
+                                                <option value="41700">41.7 kHz</option>
+                                                <option value="62500">62.5 kHz</option>
+                                                <option value="125000" selected>125 kHz</option>
+                                                <option value="250000">250 kHz</option>
+                                                <option value="500000">500 kHz</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="mb-3">
+                                            <label class="form-label" for="lora-coding-rate">
+                                                编码率
+                                            </label>
+                                            <select
+                                                class="form-select"
+                                                id="lora-coding-rate"
+                                                disabled
+                                            >
+                                                <option value="5">4/5</option>
+                                                <option value="6">4/6</option>
+                                                <option value="7" selected>4/7</option>
+                                                <option value="8">4/8</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="mb-3">
+                                            <label class="form-label" for="lora-tx-power">
+                                                发射功率（dBm）
+                                            </label>
+                                            <input
+                                                type="number"
+                                                class="form-control"
+                                                name="lora-tx-power"
+                                                id="lora-tx-power"
+                                                placeholder="17"
+                                                min="2"
+                                                max="20"
+                                                step="1"
+                                                required
+                                                disabled
+                                            />
+                                            <div class="form-text">
+                                                有效值范围：2 到 20 dBm（默认：17）
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-12 mb-4 text-center">
+                                        <button
+                                            class="btn btn-secondary"
+                                            disabled
+                                            type="submit"
+                                            data-button="save"
+                                        >
+                                            发送到 T-Impulse
+                                        </button>
+                                    </div>
+                                    <div class="col-lg-12 text-center">
+                                        <button
+                                            class="btn btn-secondary"
+                                            disabled
+                                            type="button"
+                                            data-button="backup"
+                                        >
+                                            保存备份配置
+                                        </button>
+                                        <button
+                                            class="btn btn-secondary"
+                                            disabled
+                                            type="button"
+                                            data-button="restore"
+                                        >
+                                            恢复备份配置
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="card-footer text-center">
+                            由波兰 SQ2CPA 创建
+                            <span style="color: red">♥</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/simple-peer/9.11.0/simplepeer.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.1.2/socket.io.js"></script>
+
+    <script src="./app.js"></script>
+</html>
