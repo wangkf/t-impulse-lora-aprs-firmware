@@ -1,8 +1,6 @@
-# T-Impulse LoRa APRS Tracker
+# T-Impulse LoRa APRS Tracker [中文版本 (Chinese Version)](README_CN.md)
 ## t-impulse-lora-aprs-firmware
 A T-Impulse LoRa APRS wristband project compatible with multiple solutions on GitHub.
-
-[中文版本 (Chinese Version)](README_CN.md)
 
 ## What is this?
 
@@ -122,3 +120,9 @@ Statistics are automatically saved when:
 - <https://github.com/SQ2CPA/t-impulse-aprs-firmware>
 
 ### Hope you like this project, 73! BI9ABS QTH OM44kf
+
+## Open Source License
+
+This project is licensed under the **GNU General Public License v3.0** (GPL v3). You can find the full license text in the [LICENSE](LICENSE) file included with this repository.
+
+The GPL v3 is a free, copyleft license that guarantees users the freedom to share and change all versions of the program, ensuring it remains free software for all its users.

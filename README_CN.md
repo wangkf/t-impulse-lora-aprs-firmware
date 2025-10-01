@@ -1,8 +1,6 @@
-# 使用 T-Impulse 智能手环实现的APRS LoRa 追踪器
+# 使用 T-Impulse 智能手环实现的APRS LoRa 追踪器 [English Version](README.md)
 ## t-impulse-lora-aprs-firmware
 兼容 github 上多个方案的 t-impulse lora aprs手环项目
-
-[English Version](README.md)
 
 ## 这是什么？
 
@@ -122,3 +120,9 @@ LoRa通信参数现在可通过Web配置器完全配置，包括：
 - <https://github.com/SQ2CPA/t-impulse-aprs-firmware>
 
 ### 希望您喜欢这个项目，73！BI9ABS QTH OM44kf
+
+## 开源许可证
+
+本项目采用**GNU通用公共许可证第3版**（GNU GPL v3）进行许可。您可以在本仓库中包含的[LICENSE](LICENSE)文件中找到完整的许可证文本。
+
+GPL v3是一种自由、copyleft（著佐权）的许可证，它确保用户有权分享和修改程序的所有版本，保证该软件对所有用户来说始终是自由软件。

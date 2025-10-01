@@ -6,6 +6,7 @@
 
 // 外部变量声明
 extern bool show;
+extern ConfigData config;
 
 extern U8G2_SSD1306_64X32_1F_F_HW_I2C u8g2;
 
